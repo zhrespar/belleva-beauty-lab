@@ -44,14 +44,13 @@ const I_YER = ikon('<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 
 const I_IG = ikon('<rect x="3.500" y="3.500" width="17" height="17" rx="4.500"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>');
 const I_SES = ikon('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z"/><g class="acikken"><path d="M15.500 9a4.200 4.200 0 0 1 0 6"/><path d="M18 6.500a8 8 0 0 1 0 11"/></g><path class="kapaliyken" d="m16 9.500 5 5m0-5-5 5"/>');
 const altBolum = `<footer class="alt"><div class="alt-ust">
-<div><a class="alt-logo" href="/">${logo(true)}</a><p>Maslak 1453’te tırnak, kaş, kirpik, kalıcı makyaj, cilt bakımı ve lazer epilasyon. Randevular WhatsApp üzerinden.</p></div>
+<div><a class="alt-logo" href="/">${logo(true)}</a><p>Maslak 1453’te güzellik merkezi. Randevular WhatsApp üzerinden.</p></div>
 <nav aria-label="Hizmetler"><h2>Hizmetler</h2><ul><li><a class="vurgu" href="/hizmetler/">Tüm hizmetler</a></li>${sayfalar.map((x) => `<li><a href="/${x.slug}/">${x.kisa}</a></li>`).join('')}</ul></nav>
-<div><h2>İletişim</h2><ul class="ikonlu"><li>${I_TEL}<span><a href="tel:${I.tel}">${I.telYazi}</a><small>WhatsApp ve telefon</small></span></li><li>${I_YER}<a href="${harita}" rel="noopener">${I.adres.sokak}, ${I.adres.posta} ${I.adres.ilce} / ${I.adres.il}</a></li></ul></div>
-<div><h2>Sosyal medya</h2><ul class="ikonlu"><li>${I_IG}<a href="${I.instagram}" rel="noopener">@bellevabeautylab</a></li></ul></div>
+<div><h2>İletişim</h2><ul class="ikonlu"><li>${I_TEL}<span><a href="tel:${I.tel}">${I.telYazi}</a><small> WhatsApp ve telefon</small></span></li><li>${I_YER}<a href="${harita}" rel="noopener">${I.adres.sokak.replace('Kat: -', 'Kat:&nbsp;&#8209;')}, ${I.adres.posta} ${I.adres.ilce} / ${I.adres.il}</a></li><li>${I_IG}<a href="${I.instagram}" rel="noopener">@bellevabeautylab</a></li></ul></div>
 </div><div class="alt-son"><p>© ${I.guncelleme.slice(0, 4)} ${I.ad}</p>
 <ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/fiyat-listesi/">Fiyat listesi</a></li><li><a href="/kvkk/">KVKK ve gizlilik</a></li><li><a href="/iletisim/">Yol tarifi ve iletişim</a></li></ul>
 <p class="ince">Sitedeki uygulamalar kozmetik bakım hizmetleridir ve tıbbi muayenenin yerine geçmez. Uygulama süresi ve sonucu kişiden kişiye değişir. Bazı görseller temsilidir.</p>
-<p class="ince">Web tasarım ve geliştirme: <b>TrairX Technology</b></p></div></footer>`;
+<p class="ince">Web tasarım &amp; geliştirme: <b>TrairX Technology</b></p></div></footer>`;
 
 function sayfa({ slug, title, desc, ld, govde, noindex }) {
   const url = I.site + (slug ? `/${slug}/` : '/');
@@ -67,7 +66,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${I.site}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ea7459">
+<meta name="theme-color" content="#f75f4d">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=EB+Garamond:wght@400..600&display=swap">
