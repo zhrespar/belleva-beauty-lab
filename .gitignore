@@ -1,0 +1,10 @@
+# Ham çekimler ve kaynak dosyalar: büyükler ve müşteri görüntüsü içeriyorlar
+/*.mov
+/*.mp4
+/*.MP4
+/*.jpeg
+/*.png
+
+.claude/
+.DS_Store
+node_modules/
