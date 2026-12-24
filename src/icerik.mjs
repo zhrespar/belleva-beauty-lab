@@ -190,3 +190,9 @@ export const anaSss = [
   ['Hangi hizmetleri veriyorsunuz?', 'Protez tırnak ve nail art, manikür, pedikür, kaş tasarımı, kalıcı makyaj, dudak renklendirme, ipek kirpik, kirpik lifting, cilt bakımı, HydraFacial, karbon peeling ve lazer epilasyon.'],
   ['Erkekler de gelebilir mi?', 'Evet. Cilt bakımı, karbon peeling, saç ve sakal simülasyonu erkeklere de uygulanır.'],
 ];
+
+/* Hizmet sayfalarının altındaki akan şeritte, ana sayfa sunumunda yer almayan hizmetler: [görsel, cümle] */
+export const seritEk = {
+  'dudak-renklendirme': ['dudak-renklendirme', 'Ruj sürmeden renkli dudaklar.'],
+  'karbon-peeling': ['serit-karbon', 'Parlayan cilde mat bir görünüm.'],
+};

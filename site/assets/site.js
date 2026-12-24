@@ -50,6 +50,53 @@
     ciz(); v.after(b);
   });
 
+  /* Diğer hizmetler: kartlar soldan girer, sağdan çıkar. Sürükleme, yana kaydırma, sayfa kaydırması ve oklar da şeridi yürütür. */
+  const serit = document.querySelector('.serit');
+  if (serit && !azHareket) {
+    const ray = serit.firstElementChild, asil = [...ray.children];
+    let takim, x = 0, hiz = 0, son = 0, tut = false, uzerinde = false, gorunur = false, px = 0, basX = 0, yol = 0, kareS = 0, itme = 0, odakta = false;
+    const HIZ = 42, YAVAS = 14;
+    const doldur = () => {
+      takim = asil.reduce((t, l) => t + l.offsetWidth, 0);
+      const gerek = asil.length * (Math.ceil(innerWidth / takim) + 1);
+      while (ray.children.length < gerek) asil.forEach((l) => { const k = l.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.querySelector('a').tabIndex = -1; k.querySelector('img').loading = 'eager'; ray.append(k); });
+    };
+    const koy = () => { x = ((x % takim) + takim) % takim; ray.style.transform = `translate3d(${x - takim}px,0,0)`; };
+    const akis = (t) => {
+      const dt = Math.min(0.05, (t - son) / 1000 || 0); son = t;
+      if (!tut) { hiz += ((odakta ? 0 : uzerinde ? YAVAS : HIZ) - hiz) * Math.min(1, dt * 3.2); const p = itme * Math.min(1, dt * 9); itme -= p; x += hiz * dt + p; koy(); }
+      kareS = gorunur ? requestAnimationFrame(akis) : 0;
+    };
+    serit.classList.add('akan'); doldur(); koy();
+    addEventListener('resize', () => { doldur(); koy(); });
+    new IntersectionObserver(([e]) => { gorunur = e.isIntersecting; if (gorunur && !kareS) { son = 0; kareS = requestAnimationFrame(akis); } }).observe(serit);
+    serit.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') uzerinde = true; });
+    serit.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') uzerinde = false; });
+    serit.addEventListener('pointerdown', (e) => { if (e.button) return; tut = true; px = basX = e.clientX; yol = 0; hiz = 0; itme = 0; son = performance.now(); });
+    let sonP = 0;
+    addEventListener('pointermove', (e) => {
+      if (!tut) return;
+      const d = e.clientX - px, t = performance.now(); px = e.clientX; yol = Math.max(yol, Math.abs(px - basX));
+      if (yol > 6) serit.classList.add('suruklu');
+      hiz = Math.max(-1600, Math.min(1600, (d / Math.max(8, t - sonP)) * 1000)); sonP = t; x += d; koy();
+    });
+    const seritBirak = () => { if (!tut) return; tut = false; if (performance.now() - sonP > 90) hiz = 0; serit.classList.remove('suruklu'); };
+    addEventListener('pointerup', seritBirak); addEventListener('pointercancel', seritBirak);
+    serit.addEventListener('click', (e) => { if (yol > 6) { e.preventDefault(); yol = 0; } }, true);
+    /* Dokunmatik yüzeyde ya da Shift + tekerlekle yana kaydırma */
+    serit.addEventListener('wheel', (e) => { const d = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX; if (!d || (!e.shiftKey && Math.abs(d) <= Math.abs(e.deltaY))) return; e.preventDefault(); itme -= d * (e.deltaMode ? 30 : 1); }, { passive: false });
+    /* Sayfa kaydırıldıkça şerit de yürür: aşağı inince ileri, yukarı çıkınca geri. Sayfa kilitlenmez. */
+    let sonY = scrollY;
+    addEventListener('scroll', () => { const d = scrollY - sonY; sonY = scrollY; if (gorunur && !odakta && !tut) itme += Math.max(-160, Math.min(160, d)) * 0.8; }, { passive: true });
+    /* Klavyeyle gelinen kart ortaya alınır ve akış bekler */
+    serit.addEventListener('focusin', (e) => { const l = e.target.closest('li'); if (!l || !e.target.matches(':focus-visible')) return; odakta = true; hiz = 0; itme = 0; serit.scrollLeft = 0; x = takim - l.offsetLeft + (innerWidth - l.offsetWidth) / 2; koy(); });
+    serit.addEventListener('focusout', () => { odakta = false; });
+    const okS = (ad, yon, d) => { const o = document.createElement('button'); o.type = 'button'; o.className = 'serit-ok'; o.setAttribute('aria-label', ad); o.innerHTML = `<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`; o.addEventListener('click', () => { hiz = 0; itme += yon * asil[0].offsetWidth; }); return o; };
+    const kumanda = document.createElement('div'); kumanda.className = 'kumanda';
+    kumanda.append(okS('Önceki hizmet', 1, 'M18 11H4m6-6-6 6 6 6'), okS('Sonraki hizmet', -1, 'M4 11h14m-6-6 6 6-6 6'));
+    serit.after(kumanda);
+  }
+
   /* ---------- 3B galeri ----------
      HTML'deki liste kaynaktır; kavisli duvar ondan üretilir. */
   const galeri = document.querySelector('.galeri');

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { isletme as I, fiyatlar, sayfalar, galeri, sunum, anaSss } from './icerik.mjs';
+import { isletme as I, fiyatlar, sayfalar, galeri, sunum, seritEk, anaSss } from './icerik.mjs';
 
 const src = dirname(fileURLToPath(import.meta.url)), out = join(src, '..', 'site');
 const oku = (p) => readFileSync(p, 'utf8');
@@ -67,7 +67,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${I.site}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e14435">
+<meta name="theme-color" content="#ea7459">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=EB+Garamond:wght@400..600&display=swap">
@@ -121,6 +121,7 @@ ${sss(anaSss, '')}`,
 }));
 
 /* Hizmet sayfaları */
+const kart = (slug) => { const x = sunum.find((y) => y[1] === slug); const k = x ? [x[4], x[2]] : seritEk[slug]; if (!k) throw new Error('Şeritte görseli olmayan hizmet: ' + slug); return k; };
 for (const s of sayfalar) {
   const videoLd = s.medya.filter(([d]) => medya(d).v).map(([d, alt, ad]) => ({ '@type': 'VideoObject', name: `${ad} | ${I.ad}`, description: alt, thumbnailUrl: `${I.site}/assets/img/${d}.webp`, contentUrl: `${I.site}/assets/video/${d}.mp4`, uploadDate: I.guncelleme }));
   
@@ -132,7 +133,7 @@ ${s.medya.length ? `<div class="duvar">${s.medya.map(([d, alt, ad]) => `<figure>
 <section class="bolum iki"><h2>${s.h2}</h2><div class="metin">${s.metin.map((p) => `<p>${p}</p>`).join('')}</div></section>
 <section class="bolum iki"><h2>Nasıl ilerliyor?</h2><ol class="adim">${s.adim.map(([b, t]) => `<li><div><b>${b}</b>${t}</div></li>`).join('')}</ol></section>
 ${sss(s.sss)}
-<section class="bolum"><h2>Diğer hizmetler</h2><div class="diger">${sayfalar.filter((x) => x !== s).map((x) => `<a href="/${x.slug}/">${x.kisa}</a>`).join('')}</div></section>`,
+<section class="bolum diger"><h2>Diğer hizmetler</h2><div class="serit"><ul>${sayfalar.filter((x) => x !== s).map((x) => { const [g, soz] = kart(x.slug); return `<li><a href="/${x.slug}/" draggable="false"><img src="${varMi(`assets/img/${g}.webp`)}" alt="" width="900" height="1200" loading="lazy" draggable="false"><b>${x.kisa}</b><span>${soz}</span></a></li>`; }).join('')}</ul></div></section>`,
   }));
 }
 

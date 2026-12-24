@@ -32,6 +32,12 @@ Her hizmet, paletle uyumlu bir görselle kemerli bir çerçevede durur.
 </tr>
 </table>
 
+### Diğer hizmetler
+
+Her hizmet sayfasının altında kartlar soldan sağa akar; kaydırarak, sürükleyerek ya da oklarla da gezilir.
+
+<img src="docs/ekranlar/diger-hizmetler.jpg" alt="Diğer hizmetler: pastel zeminde akan yarı şeffaf, fotoğraflı kartlar" width="100%">
+
 ### Mobil
 
 <table>
@@ -46,7 +52,8 @@ Her hizmet, paletle uyumlu bir görselle kemerli bir çerçevede durur.
 
 | | Renk | Kullanım |
 |---|---|---|
-| ![](https://img.shields.io/badge/-e14435-e14435?style=flat-square) | Belleva turuncusu | Logo, başlıklar, üst ve alt bölüm |
+| ![](https://img.shields.io/badge/-e14435-e14435?style=flat-square) | Belleva turuncusu | Başlıklar ve vurgular |
+| ![](https://img.shields.io/badge/-ea7459-ea7459?style=flat-square) | Pastel turuncu | Üst menü, galeri tavanı, alt bölüm |
 | ![](https://img.shields.io/badge/-f07a5c-f07a5c?style=flat-square) | Açık turuncu | Kemer çizgileri, ışık geçişleri |
 | ![](https://img.shields.io/badge/-fccdba-fccdba?style=flat-square) | Pastel | Galeri zemini |
 | ![](https://img.shields.io/badge/-fff9f3-fff9f3?style=flat-square) | Krem | Sayfa zemini |
