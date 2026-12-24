@@ -9,7 +9,7 @@ Kavisli bir duvarda yürünen 3B galeri, 14 sayfa, sıfır bağımlılık.
 
 **[Siteyi canlı görün](https://zhrespar.github.io/belleva-beauty-lab/)**
 
-<img src="docs/ekranlar/ana-sayfa.jpg" alt="Belleva ana sayfası: turuncu tavanın altında kavisli duvara asılı hizmet fotoğrafları" width="100%">
+<img src="docs/ekranlar/ana-sayfa.jpg" alt="Belleva ana sayfası: krem zeminde, turuncu kavisli duvara asılı hizmet fotoğrafları" width="100%">
 
 </div>
 
@@ -52,10 +52,10 @@ Her hizmet sayfasının altında kartlar soldan sağa akar; kaydırarak, sürük
 
 | | Renk | Kullanım |
 |---|---|---|
-| ![](https://img.shields.io/badge/-e14435-e14435?style=flat-square) | Belleva turuncusu | Başlıklar ve vurgular |
-| ![](https://img.shields.io/badge/-f75f4d-f75f4d?style=flat-square) | Pastel turuncu | Üst menü, galeri tavanı, alt bölüm |
+| ![](https://img.shields.io/badge/-e14435-e14435?style=flat-square) | Belleva turuncusu | Galeri duvarı, alt bölüm, logo, başlıklar |
+| ![](https://img.shields.io/badge/-fff1ec-fff1ec?style=flat-square) | Açık pembe | Hizmet sayfalarının başı; üstüne marka turuncusu gölge gibi yayılır |
 | ![](https://img.shields.io/badge/-f07a5c-f07a5c?style=flat-square) | Açık turuncu | Kemer çizgileri, ışık geçişleri |
-| ![](https://img.shields.io/badge/-fccdba-fccdba?style=flat-square) | Pastel | Galeri zemini |
+| ![](https://img.shields.io/badge/-fccdba-fccdba?style=flat-square) | Pastel | Diğer hizmetler bölümü |
 | ![](https://img.shields.io/badge/-fff9f3-fff9f3?style=flat-square) | Krem | Sayfa zemini |
 
 Başlıklar **Bellefair**, metinler **EB Garamond**. Renklerin hepsi `site/assets/style.css` dosyasının başındaki değişkenlerden değişir.

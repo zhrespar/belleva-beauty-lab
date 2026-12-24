@@ -66,7 +66,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${I.site}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f75f4d">
+<meta name="theme-color" content="#fff9f3">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=EB+Garamond:wght@400..600&display=swap">
@@ -77,7 +77,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
-<header class="ust cam">
+<header class="ust">
 <a class="logo" href="/">${logo(false)}</a>
 ${menuHtml(slug)}
 <button class="ses" type="button" aria-pressed="false" aria-label="Müziği aç">${I_SES}</button>
@@ -109,7 +109,7 @@ yaz('index.html', sayfa({
   desc: 'Maslak’ta güzellik merkezi: protez tırnak, kaş tasarımı, kalıcı makyaj, ipek kirpik, cilt bakımı ve lazer epilasyon. Randevu için WhatsApp’tan yazın.',
   ld: [{ ...salon, hasOfferCatalog: sunumLd }, { '@type': 'WebSite', '@id': I.site + '/#site', url: I.site + '/', name: I.ad, inLanguage: 'tr', publisher: { '@id': I.site + '/#salon' } }, sssLd(anaSss)],
   govde: `<section class="galeri" aria-label="Hizmet galerisi">
-<div class="sahne"><div class="zemin-isik"></div><div class="kamera"><div></div></div>
+<div class="sahne"><div class="kamera"><div></div></div>
 <div class="karsilama"><h1>Kendinize ayırdığınız en güzel zaman</h1><p>Maslak’ta tırnak, kaş, kirpik, kalıcı makyaj ve cilt bakımı</p></div>
 <div class="yurut"><div><button type="button" aria-label="Önceki kare">${ok('M18 11H4m6-6-6 6 6 6')}</button><button type="button" aria-label="Sonraki kare">${ok('M4 11h14m-6-6 6 6-6 6')}</button></div><p>Yürümek için kaydırın ya da sürükleyin</p></div></div>
 <div class="liste">${liste}</div>
@@ -127,7 +127,7 @@ for (const s of sayfalar) {
   yaz(`${s.slug}/index.html`, sayfa({
     ...s,
     ld: [salon, { '@type': 'Service', '@id': `${I.site}/${s.slug}/#hizmet`, name: s.ad, serviceType: s.kisa, description: s.cevap, url: `${I.site}/${s.slug}/`, provider: { '@id': I.site + '/#salon' }, areaServed: 'İstanbul', }, yolLd(s.kisa, s.slug, ['Hizmetler', 'hizmetler/']), sssLd(s.sss), ...videoLd],
-    govde: `<section class="kunyeli${s.medya.length ? '' : ' tek'}"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li><a href="/hizmetler/">Hizmetler</a></li><li aria-current="page">${s.kisa}</li></ol></nav><div><h1>${s.h1}</h1><p class="cevap">${s.cevap}</p><a class="dugme" href="/fiyat-listesi/">Fiyat listesine bak</a></div></div>
+    govde: `<section class="kunyeli${s.medya.length ? '' : ' tek'}"><div class="soz"><div><h1>${s.h1}</h1><p class="cevap">${s.cevap}</p><a class="dugme" href="/fiyat-listesi/">Fiyat listesine bak</a></div></div>
 ${s.medya.length ? `<div class="duvar">${s.medya.map(([d, alt, ad]) => `<figure><div class="kare">${medya(d).v ? `<video src="${medya(d).v}" poster="${medya(d).g}" muted loop playsinline preload="none" aria-label="${e(alt)}"></video>` : `<img src="${medya(d).g}" alt="${e(alt)}" width="800" height="1200">`}</div><figcaption>${ad}</figcaption></figure>`).join('')}</div>` : ''}</section>
 <section class="bolum iki"><h2>${s.h2}</h2><div class="metin">${s.metin.map((p) => `<p>${p}</p>`).join('')}</div></section>
 <section class="bolum iki"><h2>Nasıl ilerliyor?</h2><ol class="adim">${s.adim.map(([b, t]) => `<li><div><b>${b}</b>${t}</div></li>`).join('')}</ol></section>
@@ -142,7 +142,7 @@ yaz('fiyat-listesi/index.html', sayfa({
   slug: 'fiyat-listesi', title: 'Güncel Fiyat Listesi 2027 | Belleva Beauty Lab Maslak'.replace('2027', I.guncelleme.slice(0, 4)),
   desc: 'Belleva Beauty Lab güncel fiyat listesi: protez tırnak, kalıcı oje, kalıcı makyaj, ipek kirpik, cilt bakımı, HydraFacial ve lazer epilasyon.',
   ld: [{ ...salon, hasOfferCatalog: katalog(Object.values(fiyatlar), 'Güncel fiyat listesi') }, yolLd('Fiyat listesi', 'fiyat-listesi')],
-  govde: `<section class="kunyeli tek"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">Fiyat listesi</li></ol></nav><div><h1>Güncel fiyat listesi</h1><p class="cevap">Belleva Beauty Lab’deki bütün hizmetlerin fiyatları bu sayfadadır. ${tarih} tarihinde güncellendi.</p></div></div></section>
+  govde: `<section class="kunyeli tek"><div class="soz"><div><h1>Güncel fiyat listesi</h1><p class="cevap">Belleva Beauty Lab’deki bütün hizmetlerin fiyatları bu sayfadadır. ${tarih} tarihinde güncellendi.</p></div></div></section>
 <section class="bolum fiyatlar">${Object.values(fiyatlar).map(tablo).join('')}</section>`,
 }));
 
@@ -151,7 +151,7 @@ yaz('hizmetler/index.html', sayfa({
   slug: 'hizmetler', title: 'Hizmetler | Belleva Beauty Lab Maslak Güzellik Merkezi',
   desc: 'Belleva Beauty Lab hizmetleri: tırnak, kalıcı makyaj, dudak renklendirme, kaş tasarımı, ipek kirpik, cilt bakımı, karbon peeling ve lazer epilasyon.',
   ld: [{ ...salon, hasOfferCatalog: sunumLd }, { '@type': 'ItemList', name: 'Belleva hizmetleri', itemListElement: sayfalar.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.ad, url: `${I.site}/${x.slug}/` })) }, yolLd('Hizmetler', 'hizmetler')],
-  govde: `<section class="kunyeli tek"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">Hizmetler</li></ol></nav><div><h1>Hizmetler</h1><p class="cevap">Belleva Beauty Lab, Maslak 1453’te sekiz alanda bakım ve güzellik hizmeti verir.</p></div></div></section>
+  govde: `<section class="kunyeli tek"><div class="soz"><div><h1>Hizmetler</h1><p class="cevap">Belleva Beauty Lab, Maslak 1453’te sekiz alanda bakım ve güzellik hizmeti verir.</p></div></div></section>
 <section class="bolum dizin">${sayfalar.map((x) => `<article><h2><a href="/${x.slug}/">${x.kisa}</a></h2><p>${x.cevap}</p></article>`).join('')}</section>`,
 }));
 
@@ -160,7 +160,7 @@ yaz('hakkimizda/index.html', sayfa({
   slug: 'hakkimizda', title: 'Hakkımızda | Belleva Beauty Lab Maslak 1453',
   desc: 'Belleva Beauty Lab, Maslak 1453’te bir güzellik merkezi. Nasıl çalışıyoruz, neye önem veriyoruz ve sizi nerede ağırlıyoruz?',
   ld: [{ '@type': 'AboutPage', '@id': I.site + '/hakkimizda/#sayfa', url: I.site + '/hakkimizda/', name: 'Belleva Beauty Lab hakkında', inLanguage: 'tr', mainEntity: { '@id': I.site + '/#salon' } }, salon, yolLd('Hakkımızda', 'hakkimizda')],
-  govde: `<section class="kunyeli"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">Hakkımızda</li></ol></nav><div><h1>Önce size bakarız</h1><p class="cevap">Belleva Beauty Lab, İstanbul Maslak 1453’te tırnak, kaş, kirpik, kalıcı makyaj, cilt bakımı ve lazer epilasyonu aynı çatı altında sunan bir güzellik merkezidir.</p></div></div>
+  govde: `<section class="kunyeli"><div class="soz"><div><h1>Önce size bakarız</h1><p class="cevap">Belleva Beauty Lab, İstanbul Maslak 1453’te tırnak, kaş, kirpik, kalıcı makyaj, cilt bakımı ve lazer epilasyonu aynı çatı altında sunan bir güzellik merkezidir.</p></div></div>
 <div class="duvar">${[['hakkimizda-bakim', 'Belleva’da cihazla cilt bakımı yapılan kadın', 'Cilt bakımı'], ['hakkimizda-uzman', 'Belleva’da yüz masajı yapan uzman', 'Yüz masajı']].map(([d, alt, ad]) => `<figure><div class="kare"><img src="${varMi(`assets/img/${d}.webp`)}" alt="${e(alt)}" width="900" height="1350"></div><figcaption>${ad}</figcaption></figure>`).join('')}</div></section>
 <section class="bolum iki"><h2>Nasıl çalışıyoruz?</h2><div class="metin"><p>Aynı kaş her yüze, aynı bakım her cilde uymaz. Kaşta ölçüyle, ciltte analizle, tırnakta elinizin yapısına bakarak başlarız.</p><p>Kalıcı makyajda form önce cildin üzerine çizilir. Siz aynada görüp onaylamadan işleme geçilmez.</p><p>Size uygun olmayan bir uygulama varsa bunu söyler, yerine neyin uyacağını anlatırız.</p></div></section>
 <section class="bolum iki pastel"><h2>Sizi nerede ağırlıyoruz?</h2><div class="metin"><p>Maslak 1453 Sitesi, T4B Blok’tayız. Kadınlara ve erkeklere hizmet veriyoruz.</p><p><a href="/hizmetler/">Hizmetlerimize</a> göz atabilir ya da <a href="/iletisim/">adres ve yol tarifine</a> bakabilirsiniz.</p></div></section>`,
@@ -170,13 +170,13 @@ yaz('hakkimizda/index.html', sayfa({
 yaz('iletisim/index.html', sayfa({
   slug: 'iletisim', title: 'İletişim ve Adres | Belleva Beauty Lab Maslak 1453', desc: `Belleva Beauty Lab adresi: ${adresSatir}. Randevu için WhatsApp ${I.telYazi}.`,
   ld: [salon, yolLd('İletişim', 'iletisim'), sssLd(anaSss.slice(0, 2))],
-  govde: `<section class="kunyeli tek"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">İletişim</li></ol></nav><div><h1>Maslak 1453, T4B Blok</h1><p class="cevap">Randevu ve sorularınız için WhatsApp’tan yazabilirsiniz.</p></div></div></section>
+  govde: `<section class="kunyeli tek"><div class="soz"><div><h1>Maslak 1453, T4B Blok</h1><p class="cevap">Randevu ve sorularınız için WhatsApp’tan yazabilirsiniz.</p></div></div></section>
 <section class="bolum iki"><h2>Bize ulaşın</h2><dl class="bilgi"><div><dt>Adres</dt><dd>${adresSatir}<br><a href="${harita}" rel="noopener">Haritada aç</a></dd></div><div><dt>Telefon ve WhatsApp</dt><dd><a href="tel:${I.tel}">${I.telYazi}</a></dd></div><div><dt>Instagram</dt><dd><a href="${I.instagram}" rel="noopener">@bellevabeautylab</a></dd></div></dl></section>${sss(anaSss.slice(0, 2))}`,
 }));
 
 yaz('kvkk/index.html', sayfa({
   slug: 'kvkk', title: 'KVKK ve Gizlilik | Belleva Beauty Lab', desc: 'Belleva Beauty Lab web sitesinde hangi verilerin işlendiği, dış hizmetler ve KVKK kapsamındaki haklarınız.', ld: [yolLd('KVKK ve gizlilik', 'kvkk')],
-  govde: `<section class="kunyeli tek"><div class="soz"><nav class="yol" aria-label="Sayfa yolu"><ol><li><a href="/">Ana sayfa</a></li><li aria-current="page">KVKK ve gizlilik</li></ol></nav><div><h1>KVKK ve gizlilik</h1><p class="cevap">Bu sitede form, üyelik ve reklam çerezi yoktur.</p></div></div></section>
+  govde: `<section class="kunyeli tek"><div class="soz"><div><h1>KVKK ve gizlilik</h1><p class="cevap">Bu sitede form, üyelik ve reklam çerezi yoktur.</p></div></div></section>
 <section class="bolum iki"><h2>Verileriniz</h2><div class="metin"><h3>Sitede ne saklanıyor?</h3><p>Yalnızca müzik tercihiniz ve müziğin kaldığı saniye, kendi tarayıcınızda tutulur. Bu bilgi bize gönderilmez.</p><h3>Randevu ve iletişim</h3><p>Randevu bağlantısı sizi WhatsApp’a yönlendirir. Orada paylaştığınız ad, telefon ve randevu bilgileri randevunuzu düzenlemek için kullanılır. WhatsApp kendi gizlilik koşullarına tabidir.</p><h3>Dış hizmetler</h3><p>Yazı tipleri Google Fonts üzerinden yüklenir; bu sırada IP adresiniz Google’a iletilir. Harita ve Instagram bağlantıları yalnızca tıkladığınızda açılır.</p><h3>Haklarınız</h3><p>6698 sayılı Kanun’un 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini ya da silinmesini isteyebilirsiniz. Bunun için <a href="tel:${I.tel}">${I.telYazi}</a> numarasından bize ulaşın.</p></div></section>`,
 }));
 
