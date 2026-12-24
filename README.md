@@ -7,6 +7,8 @@
 İstanbul Maslak 1453'teki güzellik merkezi Belleva Beauty Lab'in web sitesi.<br>
 Kavisli bir duvarda yürünen 3B galeri, 14 sayfa, sıfır bağımlılık.
 
+**[Siteyi canlı görün](https://zhrespar.github.io/belleva-beauty-lab/)**
+
 <img src="docs/ekranlar/ana-sayfa.jpg" alt="Belleva ana sayfası: turuncu tavanın altında kavisli duvara asılı hizmet fotoğrafları" width="100%">
 
 </div>
@@ -91,6 +93,8 @@ docs/ekranlar/    bu sayfadaki ekran görüntüleri
 ## Yayınlama
 
 `site/` klasörü olduğu gibi herhangi bir statik barındırma hizmetine yüklenebilir. Bağlantılar kök dizine göre yazıldığı için site bir alan adının kökünde yayınlanmalıdır.
+
+Yukarıdaki tanıtım linki GitHub Pages üzerindedir. `main` dalına her yüklemede kendiliğinden yenilenir ve arama motorlarına kapalıdır.
 
 ## Haklar
 
